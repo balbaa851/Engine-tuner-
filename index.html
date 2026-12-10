@@ -3,7 +3,7 @@
 <style>
 :root{--card:#16181f;--c2:#22252f;--mut:#8a90a0;--red:#ff4757;--grn:#2ee88a;--blu:#2a6bff;--gld:#f5a623;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
-html{font-size:clamp(9px,2.3vh,17px);height:100%}
+html{font-size:clamp(6px,min(2.05vh,1.6vw),17px);height:100%}@supports(height:100dvh){html{font-size:clamp(6px,min(2.05dvh,1.6vw),17px)}}
 body{margin:0;height:100%;background:#050507;color:#fff;font-family:system-ui,'Segoe UI',Arial,sans-serif;font-weight:700;overflow:hidden;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);touch-action:manipulation}
 #app{height:100%;display:grid;grid-template:"top top top" 5rem "nav stage hud" 1fr "nav bot hud" 8rem/7rem 1fr 23rem;gap:.5rem;padding:.5rem}
 #top{grid-area:top;display:flex;gap:.6rem;align-items:center}
@@ -54,6 +54,22 @@ h3{margin:.4rem 0;color:#8a90a0;font-size:1rem}
 .op{display:flex;align-items:center;gap:.8rem;background:var(--card);border:2px solid #2a2d38;border-radius:1rem;padding:.7rem 1rem;margin-bottom:.5rem}.op.sel{border-color:var(--red)}.op .n{width:2.6rem;height:2.6rem;background:var(--c2);border-radius:.6rem;display:grid;place-items:center}.op.sel .n{background:var(--red)}.op div{flex:1}.op h4{margin:0;font-size:1.2rem}.op p{margin:.2rem 0 0;font-size:.95rem;color:#999}.sl input{accent-color:#ff4757}
 @media(max-aspect-ratio:1/1){html{font-size:clamp(8px,2.7vw,16px);height:auto}body{height:auto;min-height:100%;overflow:auto}#app{height:auto;grid-template:"top" auto "stage" 26rem "hud" auto "bot" 12rem "nav" 7rem/1fr}#top{flex-wrap:wrap}#nav{flex-direction:row}#tc{grid-column:1/3}#panel{inset:.5rem}}
 #panel{transition:opacity .25s}#panel.peek{opacity:0;pointer-events:none}#anim{position:absolute;bottom:1rem;right:1rem;background:#000c;border:2px solid var(--gld);border-radius:2rem;padding:.5rem 1.6rem;font-size:1.2rem;z-index:5;display:none;text-align:center;white-space:nowrap;pointer-events:none}#anim i{display:block;height:.45rem;background:#333;border-radius:1rem;margin:.4rem 0 .2rem}#anim u{display:block;height:100%;background:var(--gld);border-radius:1rem}#anim small{font-size:.8rem}*{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}html,body,button,.btn,.mn,canvas{touch-action:manipulation}#rb{position:absolute;top:.6rem;right:.6rem;z-index:4;background:#1f9d55;color:#fff;border:2px solid #fff;border-radius:1rem;font:800 .95rem system-ui;padding:.35rem .8rem}#race{position:absolute;top:.6rem;left:50%;transform:translateX(-50%);z-index:4;background:#000c;border:2px solid #35d07f;border-radius:1rem;padding:.4rem 1rem;display:none;text-align:center;min-width:12rem;pointer-events:none}#race i{display:block;height:.4rem;background:#333;border-radius:1rem;margin:.25rem 0}#race u{display:block;height:100%;border-radius:1rem}#gr{position:absolute;top:.6rem;left:.6rem;z-index:3;opacity:.85;pointer-events:none;background:#0008;border-radius:.6rem}#warn{position:absolute;bottom:3.4rem;right:1rem;z-index:4;background:#b3121f;color:#fff;border-radius:1rem;padding:.3rem .9rem;font:800 .9rem system-ui;display:none;pointer-events:none}
+
+/* ---- fit-to-screen fixes ---- */
+html,body{max-width:100%}
+@supports(height:100dvh){body{height:100dvh}}
+#app{grid-template-columns:7rem minmax(0,1fr) 23rem;grid-template-rows:5rem minmax(0,1fr) 8rem}
+#app>*{min-width:0;min-height:0}
+#hud{overflow:auto;scrollbar-width:none}#hud::-webkit-scrollbar{display:none}
+#bot{min-height:0;overflow:hidden}#bot>.bt{min-width:0;min-height:0;overflow:hidden}
+#gbx{grid-column:auto!important}
+canvas{max-width:100%}
+@media(max-aspect-ratio:1/1){
+ #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 26rem auto 12rem 7rem;width:100%;overflow-x:hidden}
+ #hud{overflow:visible}#nav{overflow-x:auto;scrollbar-width:none}#nav .nb{flex:0 0 auto;min-width:5.5rem}
+ html,body{overflow-x:hidden}
+ body{height:auto}
+}
 </style></head><body>
 <div id="app">
 <div id="top"><div class="mn" onclick="openP('set')">☰ 💬</div><div class="pill"><span class="coin">$</span><span id="cash"></span></div></div>
