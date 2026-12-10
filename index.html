@@ -109,8 +109,8 @@ W12:{n:'W12 QUAD-BANK',L:6,cyl:12,red:8600,price:160000,V:30,ch:.06,in:1.1,vmax:
 V14:{n:'V14 PROTOTYPE',L:10,cyl:14,red:8800,price:200000,V:60,ch:.04,in:1.25,vmax:380},
 V18:{n:'V18 HEAVY',L:14,cyl:18,red:8000,price:380000,V:50,ch:.03,in:1.5,vmax:400},
 V20:{n:'V20 INSANITY',L:16,cyl:20,red:8200,price:520000,V:45,ch:.03,in:1.6,vmax:420},
-B100:{n:'☠ BEAST 100X',L:60,cyl:50,red:10000,price:1000000,V:60,ch:.02,in:2.2,beast:1}};
-const IND={na:{n:'NATURALLY ASPIRATED',c:0,cap:0,lag:0,d:'No turbo. Instant throttle, screams to redline.'},single:{n:'SINGLE TURBO',c:6000,cap:1.12,lag:1.7,d:'One turbo. Classic lag then a hard hit.'},twin:{n:'TWIN TURBO',c:24000,cap:2.4,lag:3.2,d:'A turbo per bank. Less lag, huge top end. Rebuilds the exhaust and intake.'},super:{n:'SUPERCHARGER',c:15000,cap:1,lag:9,sc:1,e:.85,w:1,d:'Belt-driven blower on top. Instant boost, whine.'},sc2:{n:'ROOTS 1.5L',c:9000,cap:0.8,lag:10,sc:1,e:0.8,w:0.9,d:'Supercharger. Belt driven, instant boost, up to 0.8 bar. Own tune.'},sc3:{n:'ROOTS 2.3L',c:16000,cap:1.2,lag:10,sc:1,e:0.85,w:0.95,d:'Supercharger. Belt driven, instant boost, up to 1.2 bar. Own tune.'},sc4:{n:'TWIN-SCREW',c:28000,cap:1.6,lag:8,sc:1,e:0.9,w:1.05,d:'Supercharger. Belt driven, instant boost, up to 1.6 bar. Own tune.'},sc5:{n:'TWIN-SCREW HD',c:45000,cap:2.0,lag:8,sc:1,e:0.92,w:1.1,d:'Supercharger. Belt driven, instant boost, up to 2.0 bar. Own tune.'},sc6:{n:'CENTRIFUGAL',c:12000,cap:1.1,lag:4,sc:1,e:0.85,w:1.4,d:'Supercharger. Belt driven, instant boost, up to 1.1 bar. Own tune.'},sc7:{n:'CENTRIFUGAL PRO',c:30000,cap:1.8,lag:3.5,sc:1,e:0.92,w:1.6,d:'Supercharger. Belt driven, instant boost, up to 1.8 bar. Own tune.'},sc8:{n:'ROOTS 4.0L DRAG',c:70000,cap:2.6,lag:9,sc:1,e:0.95,w:0.8,d:'Supercharger. Belt driven, instant boost, up to 2.6 bar. Own tune.'},sc9:{n:'DUAL ROOTS',c:120000,cap:3.2,lag:9,sc:1,e:0.97,w:0.9,d:'Supercharger. Belt driven, instant boost, up to 3.2 bar. Own tune.'},t20:{n:'20X TURBO',c:250000,cap:20,lag:2.2,t:1,hold:20,tough:1,gb:10,d:'Insane 20 bar turbo. 10-speed gearbox. Extreme boost, limited by the engine top speed.'},bx:{n:'100X TRIPLE SC + TURBO',c:3000000,cap:30,lag:6,t:1,sc:1,e:1,w:1.2,hold:30,tough:1,gb:1,one:1,d:'100 triple superchargers AND turbos. 30 bar. One single gear, tops out at 10,000 km/h. Comes free with the Beast 100X.'},sc10:{n:'ULTRA BLOWER',c:200000,cap:4.0,lag:10,sc:1,e:1,w:1,d:'Supercharger. Belt driven, instant boost, up to 4.0 bar. Own tune.'}};
+B100:{n:'☠ BEAST 100X',L:60,cyl:50,red:10000,price:1000000,V:60,ch:.02,in:2.2,beast:1,vmax:10000}};
+const IND={na:{n:'NATURALLY ASPIRATED',c:0,cap:0,lag:0,d:'No turbo. Instant throttle, screams to redline.'},single:{n:'SINGLE TURBO',c:6000,cap:1.12,lag:1.7,d:'One turbo. Classic lag then a hard hit.'},twin:{n:'TWIN TURBO',c:24000,cap:2.4,lag:3.2,d:'A turbo per bank. Less lag, huge top end. Rebuilds the exhaust and intake.'},super:{n:'SUPERCHARGER',c:15000,cap:1,lag:9,sc:1,e:.85,w:1,d:'Belt-driven blower on top. Instant boost, whine.'},sc2:{n:'ROOTS 1.5L',c:9000,cap:0.8,lag:10,sc:1,e:0.8,w:0.9,d:'Supercharger. Belt driven, instant boost, up to 0.8 bar. Own tune.'},sc3:{n:'ROOTS 2.3L',c:16000,cap:1.2,lag:10,sc:1,e:0.85,w:0.95,d:'Supercharger. Belt driven, instant boost, up to 1.2 bar. Own tune.'},sc4:{n:'TWIN-SCREW',c:28000,cap:1.6,lag:8,sc:1,e:0.9,w:1.05,d:'Supercharger. Belt driven, instant boost, up to 1.6 bar. Own tune.'},sc5:{n:'TWIN-SCREW HD',c:45000,cap:2.0,lag:8,sc:1,e:0.92,w:1.1,d:'Supercharger. Belt driven, instant boost, up to 2.0 bar. Own tune.'},sc6:{n:'CENTRIFUGAL',c:12000,cap:1.1,lag:4,sc:1,e:0.85,w:1.4,d:'Supercharger. Belt driven, instant boost, up to 1.1 bar. Own tune.'},sc7:{n:'CENTRIFUGAL PRO',c:30000,cap:1.8,lag:3.5,sc:1,e:0.92,w:1.6,d:'Supercharger. Belt driven, instant boost, up to 1.8 bar. Own tune.'},sc8:{n:'ROOTS 4.0L DRAG',c:70000,cap:2.6,lag:9,sc:1,e:0.95,w:0.8,d:'Supercharger. Belt driven, instant boost, up to 2.6 bar. Own tune.'},sc9:{n:'DUAL ROOTS',c:120000,cap:3.2,lag:9,sc:1,e:0.97,w:0.9,d:'Supercharger. Belt driven, instant boost, up to 3.2 bar. Own tune.'},t20:{n:'20X TURBO',c:250000,cap:20,lag:2.2,t:1,hold:20,tough:1,gb:10,d:'Insane 20 bar turbo. 10-speed gearbox, top speed 1500 km/h. Engine can take it.'},bx:{n:'100X TRIPLE SC + TURBO',c:3000000,cap:30,lag:6,t:1,sc:1,e:1,w:1.2,hold:30,tough:1,gb:1,one:1,d:'100 triple superchargers AND turbos. 30 bar. One single gear, tops out at 10,000 km/h. Comes free with the Beast 100X.'},sc10:{n:'ULTRA BLOWER',c:200000,cap:4.0,lag:10,sc:1,e:1,w:1,d:'Supercharger. Belt driven, instant boost, up to 4.0 bar. Own tune.'}};
 const NK=[['No nitrous',0,0],['50 shot',1500,.12],['100 shot',4000,.25],['200 shot',9000,.5],['400 shot',20000,1]];
 const T=(a,b,c,d)=>[a,b,c,d];
 const P={exh:['EXHAUST',[T('Stock',0,1,'Quiet, restrictive'),T('Resonator delete',550,1.01,'Louder, raspy'),T('Straight-through',1110,1.02,'Deep, loud'),T('Muffler delete',2200,1.03,'Nothing in the way')]],
@@ -134,15 +134,17 @@ filt:['AIR FILTER',[T('Paper',0,1,''),T('Cone filter',300,1.01,'+1% power'),T('V
 const H=[1.4,2,3.2,4.2];for(let i=4;i<20;i++)H[i]=+(4.2+(i-3)*1.2).toFixed(1);
 const VL={},NP=['hdr','inj','fpump','valv','crank','rods','intake','filt'],TN=['','Street','Sport','Pro','Race','Pro-Race','Elite','Works','Factory','Titan','Carbon','Hyper','Quantum','Plasma','Warp','Legend','Mythic','Godlike','Infinity','Omega'];
 for(const k in P){const L=P[k][1];VL[k]=L.length-1;for(let i=L.length;i<20;i++){const q=L[i-1],m=q[2]>1?+(q[2]*1.03).toFixed(3):1,nm=k==='int'?`${TN[i]} build (${H[i]} bar)`:`${TN[i]} ${P[k][0].toLowerCase()}`;L.push(T(nm,Math.round(Math.max(800,q[1])*1.45/50)*50,m,(m>1?`+${Math.round((m-1)*100)}% power, `:'')+`+${i}% rev speed`))}}
-for(const k in P){const L=P[k][1];for(let i=1;i<L.length;i++){L[i][2]=+(1.2**i).toFixed(3);L[i][3]=`+20% faster & stronger than the last one (${Math.round(1.2**i*100)}% power & rev speed)`}}
-const pacc=()=>{let m=1;for(const k in P)m*=1.2**(S.parts[k]||0);return Math.min(m,1000)};
+for(const k in P){const L=P[k][1];for(let i=1;i<L.length;i++){L[i][2]=+(1+i*.008).toFixed(3);L[i][3]=`Stage ${i}: small, realistic improvement to this component`}}
+const POWER_PARTS=['exh','head','cam','int','fuel','ic','tb','plug','hdr','inj','fpump','valv','crank','rods','intake','filt'];
+const pacc=()=>1+Math.min(.10,(S.parts.fly||0)*.005);
 const S={cash:200000000,eng:'V8',ind:'single',parts:{exh:3,head:2,cam:2,int:2,fuel:1,ic:2,bov:0,pops:0,fly:0,tb:0,plug:0,rad:0,oilc:0},own:{exh:3,head:2,cam:2,int:2,fuel:1,ic:2,bov:0,pops:0,fly:0,tb:0,plug:0,rad:0,oilc:0},ownI:{na:1,single:1},ownE:{V8:1},tune:{nos:100,boost:1.1,timing:1.5,afr:12.8,rev:8250},rpm:0,on:false,thr:0,boost:0,health:100,gear:0,ang:0,tA:0,gfx:2,vol:.8,nosF:1,cool:76,oil:86,egt:345,hp:0,nm:0,spd:0,knock:0,cut:0};
 for(const k in P){S.parts[k]??=0;S.own[k]??=0}S.vib=1;S.bk='ind';S.bt=0;S.nk=1;S.ownN={0:1,1:1};S.sh=0;const pa=[];let A=null,cur='',dy=null;
-function pm(){let m=1;for(const k in P)m*=P[k][1][S.parts[k]][2];return m}
-// Every installed upgrade level adds 15 km/h to the engine's top-speed limit. Beast keeps its fixed 10,000 km/h limit.
-const speedBonus=()=>Object.keys(P).reduce((n,k)=>n+(S.parts[k]||0)*15,0),topSpeed=()=>ENG[S.eng].beast?10000:ENG[S.eng].vmax+speedBonus();
-function tqAt(r,b,n){const E=ENG[S.eng],x=r/E.red,c=Math.max(.3,1-2.2*(x-.68)**2),af=Math.max(.8,1-Math.abs(S.tune.afr-12.8)*.035);
-return E.L*95*c*(1+b*(IND[S.ind].sc?IND[S.ind].e:1))*pm()*(1+S.tune.timing*.011)*af*(n?1+NK[S.nk][2]*S.tune.nos/100:1)}
+function pm(){let gain=0;for(const k of POWER_PARTS)gain+=(S.parts[k]||0)*.0035;return 1+Math.min(.45,gain)}
+// Each installed component level adds +15 km/h, as requested. Beast and 20X retain special speed limits.
+const speedBonus=()=>Object.keys(P).reduce((n,k)=>n+(S.parts[k]||0)*15,0),topSpeed=()=>ENG[S.eng].beast?10000:IND[S.ind].t?1500:(ENG[S.eng].vmax||300)+speedBonus();
+const HP_LIMIT={I3:220,I4:450,V4:280,I5:500,V6:850,I6:850,VR6:800,F6:950,V8:1500,V10:1800,V12:2100,W12:2100,V14:2300,V16:2600,V18:2900,V20:3200};
+function tqAt(r,b,n){const E=ENG[S.eng],x=r/E.red,c=Math.max(.3,1-2.2*(x-.68)**2),af=Math.max(.8,1-Math.abs(S.tune.afr-12.8)*.035),boostGain=1+b*(IND[S.ind].sc?(IND[S.ind].e||.85):.55);
+const raw=E.L*95*c*boostGain*pm()*(1+S.tune.timing*.011)*af*(n?1+NK[S.nk][2]*S.tune.nos/100:1);return E.beast?raw:Math.min(raw,(HP_LIMIT[S.eng]||3000)*7121/Math.max(1500,r))}
 function peak(b){const E=ENG[S.eng];let m=0;for(let r=1500;r<=E.red;r+=250)m=Math.max(m,tqAt(r,b)*r/7121);return m}
 const isT=k=>k==='single'||k==='twin'||k==='t20'||k==='bx',maxG=()=>IND[S.ind].gb||6,holdBar=()=>IND[S.ind].hold||H[S.parts.int];
 function cap(){return Math.min(IND[S.ind].cap,S.tune.boost)}
@@ -211,13 +213,33 @@ if(S.gfx>0&&S.on&&((S.thr>.7&&S.rpm>E.red*.75&&S.parts.pops)||S.two&&S.gas)&&Mat
 if(nosOn&&S.gfx>0&&Math.random()<dt*30)flame(2);
 if(S.cr>0){S.cr-=dt;S.rpm=190+Math.sin(tm*.035)*55;if(S.cr<=0){S.cr=0;S.on=true;S.rpm=320;$('stop').textContent='STOP ENGINE';$('stop').style.background='#cf2f3d';pop()}}}
 function sfxCrank(d){if(!A)return;const c=A.ctx,t=c.currentTime+.02,b=c.createGain(),o=c.createOscillator(),o2=c.createOscillator(),lp=c.createBiquadFilter(),q=c.createGain(),l=c.createOscillator(),lg=c.createGain();b.gain.value=S.vol;b.connect(c.destination);o.type='sawtooth';o.frequency.setValueAtTime(55,t);o.frequency.linearRampToValueAtTime(95,t+d);o2.type='square';o2.frequency.setValueAtTime(170,t);o2.frequency.linearRampToValueAtTime(260,t+d);lp.type='lowpass';lp.frequency.value=800;q.gain.value=.22;l.frequency.value=7;lg.gain.value=.16;l.connect(lg);lg.connect(q.gain);o.connect(lp);o2.connect(lp);lp.connect(q);q.connect(b);[o,o2,l].forEach(x=>{x.start(t);x.stop(t+d)})}
-/* real drivetrain: rpm is tied to wheel speed, acceleration comes from torque x gear ratio / mass */
-const GR6=[0,.0150,.0215,.0290,.0375,.0470,.0700],GR10=Array.from({length:11},(_,i)=>i?.015*Math.pow(.1818/.015,(i-1)/9):0);
-function drive(dt,E,idle,lim){const T20=!!IND[S.ind].t,BX=!!IND[S.ind].one,GR=BX?[0,1]:T20?GR10:GR6,gr=GR[S.gear],v=S.spd/3.6,mr=S.spd/gr,m=900+E.L*60;
-if(S.sh>0){S.sh-=dt;S.rpm+=(Math.max(idle,mr)-S.rpm)*Math.min(1,dt*7)}
-else{const lr=idle*1.1+S.thr*1800;if(mr<lr)S.rpm+=(lr-S.rpm)*Math.min(1,dt*(S.thr>.03?5:3)/E.in);else S.rpm=mr;
-const eng=S.cut>0?0:tqAt(S.rpm,S.boost,S.nos)*S.thr;let a=eng*(.1244/gr)/(.33*m)*.9;a*=pacc();if(BX)a*=12;a=Math.min(a,BX?400:T20?100:60);
-a-=(BX?.000004:T20?.00012:.0006)*v*v+.15;if(S.thr<.1)a-=1+3*S.rpm/E.red;if(S.brake)a-=11;S.spd=Math.max(0,Math.min(topSpeed(),S.spd+a*dt*3.6))}
+/* Road-car drivetrain: wheel torque, vehicle mass, tire grip and aerodynamic drag determine acceleration. */
+const GR6=[0,2.8,1.9,1.4,1.1,.88,.70],GR10=[0,4.0,3.0,2.4,1.9,1.55,1.3,1.1,.95,.82,.70];
+function drive(dt,E,idle,lim){const T20=!!IND[S.ind].t,BX=!!IND[S.ind].one,GR=BX?[0,1]:T20?GR10:GR6,gr=GR[S.gear],v=S.spd/3.6,m=1500+E.L*12,finalDrive=3.5,wheelRadius=.34,efficiency=.88;
+if(BX||T20){
+ const cap=topSpeed(),fraction=Math.min(1,S.spd/Math.max(1,cap));
+ S.rpm=idle+fraction*(lim-idle);
+ const torque=S.cut>0?0:tqAt(S.rpm,S.boost,S.nos)*S.thr;
+ const ratio=BX?1:(GR[S.gear]||1),wheelForce=torque*ratio*finalDrive*efficiency/wheelRadius;
+ let a=Math.min(wheelForce/m,BX?18:14);
+ a-=(BX?.0000005:.000003)*v*v+.12;
+ if(S.brake)a-=11;
+ S.spd=Math.max(0,Math.min(cap,S.spd+a*dt*3.6));
+}else if(S.sh>0){S.sh-=dt;S.rpm+=(Math.max(idle,v/(2*Math.PI*wheelRadius)*60*gr*finalDrive)-S.rpm)*Math.min(1,dt*7)}
+else{
+ const wheelRpm=v/(2*Math.PI*wheelRadius)*60,roadRpm=wheelRpm*gr*finalDrive;
+ if(v<.7)S.rpm+=(idle+S.thr*1000-S.rpm)*Math.min(1,dt*5);
+ else S.rpm+=(Math.max(idle,roadRpm)-S.rpm)*Math.min(1,dt*12);
+ const torque=S.cut>0?0:tqAt(S.rpm,S.boost,S.nos)*S.thr;
+ const wheelForce=torque*gr*finalDrive*efficiency/wheelRadius;
+ let a=wheelForce/m;
+ // Limit launch grip to a believable road-car range; power still matters as speed rises.
+ a=Math.min(a,BX?18:7.2);
+ a-=.00042*v*v+.15;
+ if(S.thr<.1)a-=1+3*S.rpm/E.red;
+ if(S.brake)a-=11;
+ S.spd=Math.max(0,Math.min(topSpeed(),S.spd+a*dt*3.6));
+}
 if(S.on&&S.spd<1&&S.thr<.05&&S.rpm<idle*.7)S.rpm=idle*.7}
 function shiftTo(g){g=Math.min(g,maxG());if(g===S.gear)return;S.gear=g;if(g>0&&S.spd>3)S.sh=.35}
 function flame(n){if(S.gfx<1)return;for(let i=0;i<n;i++)pa.push({x:0,y:(Math.random()-.5)*8,vx:260+Math.random()*420,vy:(Math.random()-.5)*90,l:0,m:.2+Math.random()*.3})}
@@ -383,7 +405,7 @@ const cn=x=>x==='ind'?IND[S.ind].n:P[x][1][S.parts[x]][0],dots=x=>x==='ind'?Obje
 const L=sec.map(q=>`<h3>${q[0]}</h3>`+q[1].map(x=>`<div class="ct ${x===k?'sel':''}" onclick="S.bk='${x}';ref()"><h4>${x==='ind'?'Induction':P[x][0].toLowerCase()}<span class="dots">${dots(x)}</span></h4><span>${cn(x)}</span></div>`).join('')).join('');
 let Rr;if(k==='ind')Rr=Object.entries(IND).map(([q,e])=>`<div class="op ${q===S.ind?'sel':''}"><div><h4>${e.n}</h4><p>${e.d}</p></div>${q===S.ind?'<button class="btn in">✓ INSTALLED</button>':S.ownI[q]?`<button class="btn own" onclick="setI('${q}')">INSTALL</button>`:`<button class="btn" onclick="buyI('${q}')">${fm(e.c)}</button>`}</div>`).join('');
 else Rr=P[k][1].map((t,i)=>`<div class="op ${S.parts[k]===i?'sel':''}"><b class="n">${i}</b><div><h4>${t[0]}</h4><p>${t[3]}${t[2]>1?' +'+Math.round((t[2]-1)*100)+'% power':''}</p></div>${S.parts[k]===i?'<button class="btn in">✓ INSTALLED</button>':i<=S.own[k]?`<button class="btn own" onclick="setP('${k}',${i})">INSTALL</button>`:`<button class="btn" onclick="buyP('${k}',${i})">${fm(t[1])}</button>`}</div>`).join('');
-return `<div class="bw"><div class="chips"><span>≈ ${nf(peak(c))} HP NOW</span><span>CAP ${IND[S.ind].cap} · HOLDS ${holdBar()} bar</span><span>TOP SPEED ${Math.round(topSpeed())} km/h (+${Math.round(ENG[S.eng].beast?0:speedBonus())})</span><span>SAFE ${ENG[S.eng].red-500+S.parts.int*250} rpm</span></div><div class="b2"><div>${L}</div><div>${Rr}</div></div></div>`},
+return `<div class="bw"><div class="chips"><span>≈ ${nf(peak(c))} HP NOW</span><span>CAP ${IND[S.ind].cap} · HOLDS ${holdBar()} bar</span><span>SAFE ${ENG[S.eng].red-500+S.parts.int*250} rpm</span></div><div class="b2"><div>${L}</div><div>${Rr}</div></div></div>`},
 sty(){return '<h3>ENGINE ACCENT (valve cover stripe)</h3>'+COLS.map((c,i)=>`<div class="op ${S.acc===i?'sel':''}"><div><h4><span style="color:${c}">■</span> Color ${i+1}</h4></div><button class="btn ${S.acc===i?'in':'own'}" onclick="S.acc=${i};ref()">${S.acc===i?'✓ APPLIED':'APPLY'}</button></div>`).join('')},
 sell(){const r=Object.keys(P).filter(k=>S.parts[k]<S.own[k]).map(k=>{const t=P[k][1][S.own[k]];return `<div class="op"><div><h4>${t[0]}</h4><p>${P[k][0]}, not installed</p></div><button class="btn" onclick="sellP('${k}')">SELL ${fm(t[1]*.5)}</button></div>`}).join('');return '<h3>SELL SPARE PARTS</h3>'+(r||'<p style="color:#999">No spare parts yet. Buy a better part, install it, then sell the old one.</p>')},
 nit(){return '<h3>NITROUS KITS</h3>'+NK.map((n,i)=>`<div class="op ${S.nk===i?'sel':''}"><b class="n">${i}</b><div><h4>${n[0]}</h4><p>${i?'+'+Math.round(n[2]*100)+'% power, bottle burns faster. Set shot size in TUNE.':'No shot'}</p></div>${S.nk===i?'<button class="btn in">✓ INSTALLED</button>':S.ownN[i]?`<button class="btn own" onclick="setN(${i})">INSTALL</button>`:`<button class="btn" onclick="buyN(${i})">${fm(n[1])}</button>`}</div>`).join('')},
