@@ -141,8 +141,9 @@ const S={cash:200000000,eng:'V8',ind:'single',parts:{exh:3,head:2,cam:2,int:2,fu
 for(const k in P){S.parts[k]??=0;S.own[k]??=0}S.vib=1;S.bk='ind';S.bt=0;S.nk=1;S.ownN={0:1,1:1};S.sh=0;const pa=[];let A=null,cur='',dy=null;
 function pm(){let gain=0;for(const k of POWER_PARTS)gain+=(S.parts[k]||0)*.0035;return 1+Math.min(.45,gain)}
 // Each installed component level adds +15 km/h, as requested. Beast and 20X retain special speed limits.
-const speedBonus=()=>Object.keys(P).reduce((n,k)=>n+(S.parts[k]||0)*15,0),topSpeed=()=>ENG[S.eng].beast?10000:IND[S.ind].t?1500:(ENG[S.eng].vmax||300)+speedBonus();
-const HP_LIMIT={I3:220,I4:450,V4:280,I5:500,V6:850,I6:850,VR6:800,F6:950,V8:1500,V10:1800,V12:2100,W12:2100,V14:2300,V16:2600,V18:2900,V20:3200};
+// A fitted part category adds +15 km/h once; higher stages improve power, not another 15 km/h each.
+const speedBonus=()=>Object.keys(P).reduce((n,k)=>n+((S.parts[k]||0)>0?15:0),0),topSpeed=()=>ENG[S.eng].beast?10000:IND[S.ind].t?1500:(ENG[S.eng].vmax||300)+speedBonus();
+const HP_LIMIT={I3:180,I4:350,V4:220,I5:400,V6:650,I6:700,VR6:650,F6:700,V8:1000,V10:1200,V12:1400,W12:1400,V14:1500,V16:1600,V18:1700,V20:1800};
 function tqAt(r,b,n){const E=ENG[S.eng],x=r/E.red,c=Math.max(.3,1-2.2*(x-.68)**2),af=Math.max(.8,1-Math.abs(S.tune.afr-12.8)*.035),boostGain=1+b*(IND[S.ind].sc?(IND[S.ind].e||.85):.55);
 const raw=E.L*95*c*boostGain*pm()*(1+S.tune.timing*.011)*af*(n?1+NK[S.nk][2]*S.tune.nos/100:1);return E.beast?raw:Math.min(raw,(HP_LIMIT[S.eng]||3000)*7121/Math.max(1500,r))}
 function peak(b){const E=ENG[S.eng];let m=0;for(let r=1500;r<=E.red;r+=250)m=Math.max(m,tqAt(r,b)*r/7121);return m}
@@ -200,7 +201,7 @@ S.boost+=(want-S.boost)*Math.min(1,dt*(dy?30:ind.lag||1));if(S.boost<.005)S.boos
 if(S.boost>.4&&S.thr<.1&&!lifted){lifted=1;bov()}if(S.thr>.3)lifted=0;
 if(S.on&&S.thr<.1&&S.rpm>2500&&S.parts.pops&&Math.random()<dt*5)pop();
 const nosOn=S.nosOn&&S.nosF>0&&S.on;S.nosF=Math.max(0,Math.min(1,S.nosF+(nosOn?-(.05+NK[S.nk][2]*.2):.03)*dt));S.nos=nosOn;
-S.nm=S.on?tqAt(S.rpm,S.boost,nosOn)*S.thr*(S.cut>0?0:1):0;S.hp=S.nm*S.rpm/7121;
+S.nm=S.on?tqAt(S.rpm,S.boost,nosOn)*S.thr*(S.cut>0?0:1):0;S.hp=S.nm*S.rpm/7121; if(!E.beast)S.hp=Math.min(HP_LIMIT[S.eng]||1800,S.hp);
 const ld=S.thr*(S.rpm/E.red);S.egt+=((S.on?330+ld*430+S.boost*110+(S.tune.afr-12.8)*55+S.tune.timing*14+(nosOn?60:0):80)-S.egt)*dt*.8;
 S.cool+=((S.on?72+ld*26+S.boost*6-Math.min(S.parts.ic,5)*2-Math.min(S.parts.rad,6)*2.5:30)-S.cool)*dt*.12;S.oil+=((S.on?82+ld*28-Math.min(S.parts.oilc,6)*2.5:30)-S.oil)*dt*.1;
 S.knock=S.on&&S.thr>.6&&S.boost>.2&&(S.tune.timing>2||S.tune.afr>13.6-S.boost*.3)?1:0;
@@ -215,32 +216,37 @@ if(S.cr>0){S.cr-=dt;S.rpm=190+Math.sin(tm*.035)*55;if(S.cr<=0){S.cr=0;S.on=true;
 function sfxCrank(d){if(!A)return;const c=A.ctx,t=c.currentTime+.02,b=c.createGain(),o=c.createOscillator(),o2=c.createOscillator(),lp=c.createBiquadFilter(),q=c.createGain(),l=c.createOscillator(),lg=c.createGain();b.gain.value=S.vol;b.connect(c.destination);o.type='sawtooth';o.frequency.setValueAtTime(55,t);o.frequency.linearRampToValueAtTime(95,t+d);o2.type='square';o2.frequency.setValueAtTime(170,t);o2.frequency.linearRampToValueAtTime(260,t+d);lp.type='lowpass';lp.frequency.value=800;q.gain.value=.22;l.frequency.value=7;lg.gain.value=.16;l.connect(lg);lg.connect(q.gain);o.connect(lp);o2.connect(lp);lp.connect(q);q.connect(b);[o,o2,l].forEach(x=>{x.start(t);x.stop(t+d)})}
 /* Road-car drivetrain: wheel torque, vehicle mass, tire grip and aerodynamic drag determine acceleration. */
 const GR6=[0,2.8,1.9,1.4,1.1,.88,.70],GR10=[0,4.0,3.0,2.4,1.9,1.55,1.3,1.1,.95,.82,.70];
-function drive(dt,E,idle,lim){const T20=!!IND[S.ind].t,BX=!!IND[S.ind].one,GR=BX?[0,1]:T20?GR10:GR6,gr=GR[S.gear],v=S.spd/3.6,m=1500+E.L*12,finalDrive=3.5,wheelRadius=.34,efficiency=.88;
-if(BX||T20){
- const cap=topSpeed(),fraction=Math.min(1,S.spd/Math.max(1,cap));
- S.rpm=idle+fraction*(lim-idle);
- const torque=S.cut>0?0:tqAt(S.rpm,S.boost,S.nos)*S.thr;
- const ratio=BX?1:(GR[S.gear]||1),wheelForce=torque*ratio*finalDrive*efficiency/wheelRadius;
- let a=Math.min(wheelForce/m,BX?18:14);
- a-=(BX?.0000005:.000003)*v*v+.12;
- if(S.brake)a-=11;
- S.spd=Math.max(0,Math.min(cap,S.spd+a*dt*3.6));
-}else if(S.sh>0){S.sh-=dt;S.rpm+=(Math.max(idle,v/(2*Math.PI*wheelRadius)*60*gr*finalDrive)-S.rpm)*Math.min(1,dt*7)}
-else{
+function drive(dt,E,idle,lim){
+ const T20=!!IND[S.ind].t,BX=!!IND[S.ind].one,GR=BX?[0,1]:T20?GR10:GR6,gr=GR[S.gear]||1;
+ const v=S.spd/3.6,m=1500+E.L*12,finalDrive=3.5,wheelRadius=.34,efficiency=.88;
+ // Beast keeps its deliberately extreme one-gear physics. The 20X turbo does NOT bypass road-car grip.
+ if(BX){
+  const fraction=Math.min(1,S.spd/Math.max(1,topSpeed()));
+  S.rpm=idle+fraction*(lim-idle);
+  const torque=S.cut>0?0:tqAt(S.rpm,S.boost,S.nos)*S.thr;
+  const wheelForce=torque*finalDrive*efficiency/wheelRadius;
+  let a=Math.min(wheelForce/m,18)-.0000005*v*v-.12;
+  if(S.brake)a-=11;
+  S.spd=Math.max(0,Math.min(topSpeed(),S.spd+a*dt*3.6));
+  return;
+ }
+ if(S.sh>0){S.sh-=dt;S.rpm+=(Math.max(idle,v/(2*Math.PI*wheelRadius)*60*gr*finalDrive)-S.rpm)*Math.min(1,dt*7);return;}
  const wheelRpm=v/(2*Math.PI*wheelRadius)*60,roadRpm=wheelRpm*gr*finalDrive;
  if(v<.7)S.rpm+=(idle+S.thr*1000-S.rpm)*Math.min(1,dt*5);
  else S.rpm+=(Math.max(idle,roadRpm)-S.rpm)*Math.min(1,dt*12);
  const torque=S.cut>0?0:tqAt(S.rpm,S.boost,S.nos)*S.thr;
  const wheelForce=torque*gr*finalDrive*efficiency/wheelRadius;
- let a=wheelForce/m;
- // Limit launch grip to a believable road-car range; power still matters as speed rises.
- a=Math.min(a,BX?18:7.2);
- a-=.00042*v*v+.15;
+ const engineHp=Math.min(HP_LIMIT[S.eng]||1800,torque*S.rpm/7121);
+ const powerForce=(engineHp*745.7*efficiency)/Math.max(v,4);
+ const tyreGrip=.62*9.81; // ordinary performance road tyres, not drag slicks
+ let a=Math.min(wheelForce/m,tyreGrip,powerForce/m);
+ const aeroDrag=(.5*1.225*.78*v*v)/m;
+ a-=aeroDrag+.13;
  if(S.thr<.1)a-=1+3*S.rpm/E.red;
  if(S.brake)a-=11;
  S.spd=Math.max(0,Math.min(topSpeed(),S.spd+a*dt*3.6));
+ if(S.on&&S.spd<1&&S.thr<.05&&S.rpm<idle*.7)S.rpm=idle*.7;
 }
-if(S.on&&S.spd<1&&S.thr<.05&&S.rpm<idle*.7)S.rpm=idle*.7}
 function shiftTo(g){g=Math.min(g,maxG());if(g===S.gear)return;S.gear=g;if(g>0&&S.spd>3)S.sh=.35}
 function flame(n){if(S.gfx<1)return;for(let i=0;i<n;i++)pa.push({x:0,y:(Math.random()-.5)*8,vx:260+Math.random()*420,vy:(Math.random()-.5)*90,l:0,m:.2+Math.random()*.3})}
 /* ---------- drawing ---------- */
